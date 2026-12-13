@@ -41,7 +41,23 @@ Your cache administrator is webmaster.</code></pre>
                 <p>In that case we may try to use the following tool to scan internal ports which we can not see with the previous nmap</p>    
                 <pre><code class="language-bash">python spose.py --proxy http://10.10.11.131:3128 --target 10.10.11.131</code></pre>
                 <p>Once you identify the ports remember to change the proxy configuration in the firefox browser in order to access them</p>    
-            </ul>    
+                <p>In order to configure the proxy settings in Firefox we can take a look at this screenshot</p>
+                <p>In some ocasions is also recommended to check the <b>Also use this proxy for HTTPS</b></p>
+                <img src="/images/protocolsImages/proxy-settings.png" alt="Machine 1">    
+            </ul>
+            
+            <h2>Scanning through the target</h2>
+            <ul>
+                <p>Just in the previous example we saw that we can use spose.py to scan the target. But what if we saw that the target contains two different network interfaces? In this case we will use proxychains</p>
+                <p>First we need to configure the proxychains configuration file <b>/etc/proxychains4.conf</b></p>
+                <p>Go to the end of the file and add the following line. In this case we are adding a http proxy. </p>
+                <pre><code class="language-bash">http 192.168.210.224 3128 ext_acc DoNotShare!SkyLarkLegacyInternal2008
+#Type of proxty (http, socks4, socks5) | IP address of the proxy | Port of the proxy | Username of the proxy | Password of the proxy</code></pre>
+                <p>As we saw this proxy configuration requieres authentication credentials. In case we are attempting curl the target machine from the other interface and we get errors which indicates we are no authorized this means we need credentials to perform the queries</p>
+                <pre><code class="language-bash">curl -v -x http://192.168.200.224:3128 http://172.16.200.30:80/ --connect-timeout 5</code></pre>
+                <p>With all configured we now can start reaching the second interface</p>
+                <pre><code class="language-bash">sudo proxychains4 nmap -sT -Pn -n --open --top-ports 50 -T2  172.16.134.30</code></pre>
+            </ul>
         </div>
     </div>
 

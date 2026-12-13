@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/navBarStyles.css">
+    <link rel="stylesheet" href="/styles/walkthroughs.css">
+    <link href="/styles/prism/prism.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/images/favicon2.png">   
+    <script src="/styles/prism/prism.js"></script>
+    <title>Minimalist Webpage</title>
+
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <script src="/components/navbar.js"></script>
+
+    <div class="notion-container">
+        <div class="notion-header">
+            <h1>Finger (TCP/79)</h1>
+            <p>The Finger protocol is a simple network protocol that allows users to query information about remote users on a network</p>
+        </div>
+        <div class="notion-body">
+            <h2>Exploitation</h2>
+            <ul>
+                <p>You can use the following metaploit module in order to gain RCE in the target system <a class="notion-link" href="https://www.rapid7.com/db/modules/exploit/bsd/finger/morris_fingerd_bof/"></a></p>
+                <p>If you can't find the exploit search for similar modules</p>
+                <pre><code class="language-bash">exploit/bsd/finger/morris/fingerd_bof</code></pre>
+                <p>Also you'll need to change the actions</p>
+            </ul>
+        </div>
+    </div>
+
+
+</body>
+</html>

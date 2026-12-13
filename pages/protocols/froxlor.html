@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/navBarStyles.css">
+    <link rel="stylesheet" href="/styles/walkthroughs.css">
+        <link href="/styles/prism/prism.css" rel="stylesheet" />
+        <link rel="icon" type="image/x-icon" href="/images/favicon2.png">
+    <script src="/styles/prism/prism.js"></script>
+    <title>Minimalist Webpage</title>
+
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <script src="/components/navbar.js"></script>
+
+    <div class="notion-container">
+        <div class="notion-header">
+            <h1>Froxlor (TCP/80)</h1>
+            <p>Froxlor is a free, open-source web hosting control panel for Linux and Unix servers that helps administrators manage websites, domains, email accounts, databases, and customer hosting plans from a web interface</p>
+        </div>
+        <div class="notion-body">
+            <h2>Enumeration</h2>
+            <ul>
+                <p>Froxlor does not have default password</p>
+            </ul>
+
+            <h2>Exploitation</h2>
+            <ul>
+               <h3>Creation of admin user</h3>
+               <ul>
+                    <p>Just in case you already have shell access to the server where froxlor is being hosted we could access the database and create a new admin user. Admins data is saved in the table <b>panel_admins</b></p>
+                    <p>First let's generate a new password </p>
+                    <pre><code class="language-bash">openssl passwd -5 -salt 'saltaleatorio' 'Mypassword'</code></pre>
+                    <p>This will output a hash which then can be used in the following query in order to update the password for the admin user. <b>Just for being cleaner:</b> we could perform a insert query and add another admin user</p>
+                    <pre><code class="language-bash">mysql -u root -p'7NVLVTDGJ38HM2TQ' -D froxlor -e "UPDATE panel_admins SET password='\$5\$saltaleatorio\$hjQWI2h4ZwHv0lHeBLdH0lh23.OuzbtxbICm121vzM5' WHERE loginname='admin';"</code></pre>
+               </ul>
+
+               <h3>Privilege escalation via contab abuse</h3>
+               <ul>
+                    <p>When froxlor is installed a cronjob is created that runs with root privileges</p>
+                    <p>Those cronjob can be viewed from the web panel. Go to <b>Cronjob Settings</b> There you'll se two important cronjobs <b>Process backup jobs</b> and <b>Generating config files</b></p>
+                    <p>You can modify the running timout to 1 minute so you can test the changes more quickly</p>
+                    <p>Then go to <b>Settings > Webserver settings</b> and change the parameter <b>Webserver reload command</b> there you can place the following payload which will give SUID privielges to bash binary</p>
+                    <pre><code class="language-bash">/usr/bin/chmod +s /bin/bash</code></pre>
+                    <p>This can also be done with a script but remember to include absolute paths</p>
+               </ul>
+               
+            </ul>
+        </div>
+    </div>
+
+
+</body>
+</html>

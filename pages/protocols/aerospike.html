@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/navBarStyles.css">
+    <link rel="stylesheet" href="/styles/miscStyles.css">
+    <link href="/styles/prism/prism.css" rel="stylesheet"/>
+    <link rel="icon" type="image/x-icon" href="/images/favicon2.png">
+    <script src="/styles/prism/prism.js"></script>
+    <title>Minimalist Webpage</title>
+
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <script src="/components/navbar.js"></script>
+
+    <div class="notion-container">
+        <div class="notion-header">
+            <h1>Aerospike (TCP/3000, 3001, 3003)</h1>
+            <p>Aerospike is a high-performance, distributed NoSQL Database built for real-time applications that need to process millions of transactions per second with sub-millisecond (microsecond) latency.</p>
+        </div>
+        <div class="notion-body">
+
+            <h2>Enumeration</h2>
+            <ul>
+                <p>Gathering version</p>
+                <pre><code class="language-bash">printf '\x02\x01\x00\x00\x00\x00\x00\x08version\n' | nc 192.168.187.143 3000</code></pre>
+            </ul>
+            <h2>Exploitation</h2>
+            <ul>
+                <p>Some exploits require to modify the version number. For example <a class="notion-link" href="https://www.exploit-db.com/exploits/49067">this one</a></p>
+                <p>For this exploit as well you need the file <b>poc.lua</b> to be situated in the same directory where you are executing the exploit <b>49067.py</b> you can gather the file from <a href="https://github.com/b4ny4n/CVE-2020-13151" class="notion-link">here</a></p>
+            </ul>
+        </div>
+    </div>
+
+
+</body>
+
+<script>
+    const botones = document.querySelectorAll(".button");
+
+    botones.forEach(boton => {
+    boton.addEventListener("click", () => {
+        const contenido = boton.nextElementSibling;
+        contenido.style.display =
+        contenido.style.display === "block" ? "none" : "block";
+    });
+    });
+    </script>
+</html>

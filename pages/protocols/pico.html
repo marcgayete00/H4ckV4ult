@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/navBarStyles.css">
+    <link rel="stylesheet" href="/styles/walkthroughs.css">
+        <link href="/styles/prism/prism.css" rel="stylesheet" />
+        <link rel="icon" type="image/x-icon" href="/images/favicon2.png">
+
+    <script src="/styles/prism/prism.js"></script>
+    <title>Minimalist Webpage</title>
+
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <script src="/components/navbar.js"></script>
+
+    <div class="notion-container">
+        <div class="notion-header">
+            <h1>Pico cms (TCP/80)</h1>
+            <p>Pico is a minimalistic content management system that is easy to use and deploy</p>
+        </div>
+        <div class="notion-body">
+            <h2>Enumeration</h2>
+            <ul>
+                <p>In order to gather the version of Pico CMS visit the following url</p>
+                <pre><code class="language-bash">http://yourwebsite/0</code></pre>
+                <p>Since this software is public we can take a look at the source code to identify folders and files without having to fuze <a href="https://github.com/picocms/pico" class="notion-link"></a></p>
+                <p>If the configuration file named <b>config.yml</b> is not present don't waste your time pentesting this service.</p>
+                <pre><code class="language-bash">http://yourwebsite/config/config.yml</code></pre>
+                <p>Inside this file you can find information about custom plugins which may be vulnerable</p>
+            </ul>        
+        </div>
+    </div>
+
+
+</body>
+</html>

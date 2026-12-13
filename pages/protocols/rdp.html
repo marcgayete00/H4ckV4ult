@@ -34,13 +34,21 @@
                 <pre><code class="language-bash">xfreerdp3 /v:10.129.11.120  /u:htb-student /pth:0E14B9D6330BF16C30B1924111104824</code></pre> 
                 <p>In case you are treating with an old windows server try to use the following flag. <b>Attempt several times it may not work at first</b></p>
                 <pre><code class="language-bash">xfreerdp3 /v:10.129.31.179 /u:htb-student /p:"HTB_@cademy_stdnt\!" /sec:nla /cert:ignore</code></pre> 
-                
- 
             </ul>
             
             <h2>Enumeration</h2>
             <ul>
                 <pre><code class="language-bash">nmap -sV -sC 10.129.201.248 -p3389 --script rdp*</code></pre> 
+            </ul>
+
+            <h2>RDWeb (Remote Desktop Web Access)</h2>
+            <ul>
+                <p>This is a function inside the RDS platform. In this case it acts as a web and let's the users who connect to the server to use a selected apps</p>
+                <p>In case you see a 443 and 3389 open port it is likely that RDWeb is running</p>
+                <p>In order to access it just do</p>
+                <pre><code class="language-bash">https://10.129.201.248/RDWeb</code></pre>
+                <p>Once inside youll click in the application you would like to use and it will download an RDP file. Use it the following way</p>
+                <pre><code class="language-bash">xfreerdp3 file.rdp /u:USER /p:PASS /cert:ignore</code></pre>
             </ul>
 
             <h2>Exploitation</h2>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/navBarStyles.css">
+    <link rel="stylesheet" href="/styles/walkthroughs.css">
+        <link href="/styles/prism/prism.css" rel="stylesheet" />
+        <link rel="icon" type="image/x-icon" href="/images/favicon2.png">
+
+    <script src="/styles/prism/prism.js"></script>
+    <title>Minimalist Webpage</title>
+
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <script src="/components/navbar.js"></script>
+
+    <div class="notion-container">
+        <div class="notion-header">
+            <h1>Wifi Mouse  (TCP/1978)</h1>
+            <p>Desktop Server software used by mobile app</p>
+        </div>
+        <div class="notion-body">
+            <h2>Enumeration</h2>
+            <ul>
+                 <p>If you see a port 1978 open, it might be the Wifi Mouse service since that port number is so uncommon to see</p>   
+            </ul>    
+            <h2>Exploitation</h2>
+            <ul>
+                <h3>Version 1.7.8.5</h3>
+                <p>Wifi mouse version 1.7.8.5 is affected a by CVE-2022-3218 which allows to remote code execution <a href="https://www.exploit-db.com/exploits/49601" class="notion-link">Here</a> you can find the exploit</p> 
+                <p>The best way to exploit it is by generating a meterpreter payload using msfvenom and capture the connection from there</p>   
+            </ul>
+        </div>
+    </div>
+
+
+</body>
+</html>
