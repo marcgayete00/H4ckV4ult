@@ -11,6 +11,7 @@
 /pages/protocols/ad
 /pages/protocols/adminer
 /pages/protocols/adobeColdFusion
+/pages/protocols/aerospike
 /pages/protocols/ansible
 /pages/protocols/apache
 /pages/protocols/avevasion
@@ -36,11 +37,14 @@
 /pages/protocols/drupal
 /pages/protocols/elf
 /pages/protocols/fail2ban
+/pages/protocols/finger
+/pages/protocols/froxlor
 /pages/protocols/ftp
 /pages/protocols/git
 /pages/protocols/gitea
 /pages/protocols/github
 /pages/protocols/gitlab
+/pages/protocols/glassfish
 /pages/protocols/grafana
 /pages/protocols/h2
 /pages/protocols/iis
@@ -50,6 +54,7 @@
 /pages/protocols/ipsec
 /pages/protocols/ispconfig
 /pages/protocols/java
+/pages/protocols/jdwp
 /pages/protocols/jenkins
 /pages/protocols/joomla
 /pages/protocols/jwt
@@ -83,6 +88,7 @@
 /pages/protocols/perl
 /pages/protocols/php
 /pages/protocols/phpfpm
+/pages/protocols/pico
 /pages/protocols/playsms
 /pages/protocols/postfix
 /pages/protocols/postgresql
@@ -99,6 +105,7 @@
 /pages/protocols/rservices
 /pages/protocols/rsync
 /pages/protocols/samba
+/pages/protocols/sipxcom
 /pages/protocols/smtp
 /pages/protocols/snmp
 /pages/protocols/snort
@@ -107,15 +114,19 @@
 /pages/protocols/sqlmap
 /pages/protocols/squid
 /pages/protocols/ssh
+/pages/protocols/synaman
 /pages/protocols/tensorflow
 /pages/protocols/tftp
 /pages/protocols/tomcat
 /pages/protocols/umbraco
 /pages/protocols/unifi
 /pages/protocols/vault
+/pages/protocols/vestacp
 /pages/protocols/vhd
+/pages/protocols/vnc
 /pages/protocols/weblogic
 /pages/protocols/webmin
+/pages/protocols/wifimouse
 /pages/protocols/winrm
 /pages/protocols/wondercms
 /pages/protocols/wordpress

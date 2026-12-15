@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/navBarStyles.css">
+    <link rel="stylesheet" href="/styles/walkthroughs.css">
+        <link href="/styles/prism/prism.css" rel="stylesheet" />
+        <link rel="icon" type="image/x-icon" href="/images/favicon2.png">
+    <script src="/styles/prism/prism.js"></script>
+    <title>Minimalist Webpage</title>
+
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <script src="/components/navbar.js"></script>
+
+    <div class="notion-container">
+        <div class="notion-header">
+            <h1>Oracle GlassFish (TCP/4848)</h1>
+            <p>Oracle GlassFish is an open-source application server that provides a runtime environment for developing, deploying, and managing Java EE applications.</p>
+        </div
+        >
+        <div class="notion-body">
+
+            <h2>Enumeration</h2>
+            <ul>
+                <p>Just in case you found a LFI vulnerability which affects glassfish (For example the 4.1 version) or any other software in the environment you can try this paths which may provide you interesting information</p>
+                <p>Glashfish isntall location is in <b>Remember that the word glassfish4 may vary depending on the version. For example: glassfish3</b></p>
+                <pre><code class="language-bash">glassfish4/glassfish/</code></pre>
+                <p>Here interesting paths</p>
+                <pre><code class="language-bash">glassfish4/glassfish/domains/domain1/config/domain.xml  #Data about the configuration
+glassfish4/glassfish/domains/domain1/config/admin-keyfile #password of the admin you may try to crack it using hashcat
+glassfish4/glassfish/domains/domain1/config/keystore.jks / cacerts.jks  #certificate stores
+glassfish4/glassfish/domains/domain1/config/login.conf #configuration of the login modules
+glassfish4/glassfish/domains/domain1/config/server.policy #security policy file
+glassfish4/glassfish/domains/domain1/logs/server.log #log file
+glassfish4/glassfish/domains/domain1/logs/access/access.log #access log file</code></pre>
+            </ul>
+
+            <h2>Cracking admin hash</h2>
+            <ul>
+            <p>Once you got the contents from the <b>admin-keyfile</b>, you can use hashcat to crack it.</p>
+            <p>Place the following content into a file</p>
+            <pre><code class="language-bash">{SSHA256}aLatQQ3qEJHinsX4N/+V/45mJwFSkXN5w7vz3P6kHy4jrX+U7hXCkQ==</code></pre>
+            <p>Then use hashcat just like this:</p>
+            <pre><code class="language-bash">hashcat -m 1411 hash.txt /usr/share/wordlists/rockyou.txt</code></pre>
+            </ul>
+
+            <h2>Privilege Escalation</h2>
+            <ul>
+                <p>Just in case you know that Oracle GlassFish is running with elevated privileges, you can try to escalate your privileges by dropping a .jsp shell</p>
+                <p>You can check if the glassfish is running with elevated privileges by using the following command:</p>
+                <pre><code class="language-bash">sc.exe qc servicename</code></pre>
+                <p>If it says <b>localsystem</b>, then the service is running with elevated privileges.</p>
+                <p>Go inside the following path <b>glassfish4/glassfish/domains/domain1/docroot/</b></p>
+                <p>Place this <a class="notion-link" href="https://github.com/LaiKash/JSP-Reverse-and-Web-Shell/blob/main/shell.jsp">shell</a> <b>(Remember to modify the Socket params to get the revshell)</b>there and the access it through the web server</p>
+                 <pre><code class="language-bash">http://target-ip:8080/shell.jsp</code></pre>
+            </ul>
+        </div>
+    </div>
+
+
+</body>
+</html>
