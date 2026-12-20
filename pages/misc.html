@@ -33,6 +33,12 @@
 
                 <div class="banner">
                     <ul>
+                        <p>Sometimes you may find that when performing nmap to the target it does not responds neither ti ICMP request or NMAP scans. Here are some commands to scan the target as well</p>
+                        <pre><code class="language-bash">sudo nmap -Pn 192.168.1.1
+sudo nmap -Pn -p- -sS --open -n -T4 192.168.1.1
+sudo nmap -Pn -p- -sS --open --min-rate 1000</code></pre> 
+
+                        
                         <p>In case we have a lot of hosts to enumerate we could perform a simple scan and export the results to aquatone or eyewitness. The following command will genereate an output file with the scan results</p>
                         <pre><code class="language-bash">nmap -p 80,443,8000,8080,8180,8888,10000 --open -oA web_discovery -iL scope_list</code></pre> 
                         <p>Now we can use the following tools to perform screenshots of the websites available and identify which are the high value targets</p>
