@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/navBarStyles.css">
+    <link rel="stylesheet" href="/styles/walkthroughs.css">
+    <link href="/styles/prism/prism.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/images/favicon2.png">   
+    <script src="/styles/prism/prism.js"></script>
+    <title>Minimalist Webpage</title>
+
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <script src="/components/navbar.js"></script>
+
+    <div class="notion-container">
+        <div class="notion-header">
+            <h1>Apache Cassandra (3000/TPC)</h1>
+            <p>Apache Cassandra is a highly available, distributed database designed to handle large amounts of data across many commodity servers</p>
+        </div>
+        <div class="notion-body">
+            <h2>Exploitation</h2>
+            <ul>
+                <h3>Local File Inclusion</h3>
+                <ul>
+                    <p>Cassandra-web 0.5.0 is vulnerable to LFI. You can find the exploit <a href="https://www.exploit-db.com/exploits/49362" class="notion-link">here</a><b> Remember that even though the version from cassandra website is different from 0.5.0 the vulnerability affects the backend so try the exploit as well since the server might be vulnerable</b></p>
+                    <p>Here are different interesting files where you can find credentials:</p>
+                    <pre><code class="language-bash">/proc/self/cmdline</code></pre>
+                </ul>
+                <h3>Privilege Escalation</h3>
+                <ul>
+                    <p>In case you see that you have sudo privileges over cassandra-web software you can use the following commands to run cassandra-web as sudo and then take advantage of the previous LFI to read files as root</p>
+                    <b>Remember to use credentials found in the /proc/self/cmdline file</b>
+                    <pre><code class="language-bash">sudo /usr/local/bin/cassandra-web --bind 0.0.0.0:7777 -u cassie -p superpassword &</code></pre>
+                    <p>Then query the files just like this</p>
+                    <pre><code class="language-bash">curl --path-as-is http://localhost:7777/../../../../../../../../etc/shadow</code></pre>
+                </ul>
+            </ul>
+        </div>
+    </div>
+
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/navBarStyles.css">
+    <link rel="stylesheet" href="/styles/walkthroughs.css">
+        <link href="/styles/prism/prism.css" rel="stylesheet" />
+        <link rel="icon" type="image/x-icon" href="/images/favicon2.png">
+    <script src="/styles/prism/prism.js"></script>
+    <title>Minimalist Webpage</title>
+
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <script src="/components/navbar.js"></script>
+
+    <div class="notion-container">
+        <div class="notion-header">
+            <h1>FreeSwitch (8021/TCP)</h1>
+            <p>FreeSwitch is an open-source software switch designed to handle voice, video, and data communication over IP networks.</p>
+        </div>
+        <div class="notion-body">
+            <h2>Usage</h2>
+            <ul>
+                <p>In order to authenticate into freeswitch you should use the following command:</p>
+                <pre><code class="language-bash">nc -nv 192.168.10.1 8021</code></pre>
+                <p>Then you should use the following command to authenticate yourself:</p>
+                <pre><code class="language-bash">auth PASSWORD   #The default password is "ClueCon"</code></pre>
+                <p>If the password is correct, the server will respond with a <b>Content-Type: command/reply Reply-Text: +OK accepted</b></p>
+                <p><b>This method is not likely to work so in case you found a vulnerable version i recommend you using the following exploit. <a href="https://www.exploit-db.com/exploits/47799" class="notion-link">Here</a></b></p>
+            </ul>
+
+            <h2>Credentials storage</h2>
+            <ul>
+                <p>The default configuration files for FreeSwitch are under <b>/etc/freeswitch/autoload_configs/</b></p>
+                <p>You may find passwords inside <b>event_socket.conf.xml</b> file</p>
+                <p>You can use the following command inside the freeswitch directory to get password values</p>
+                <pre><code class="language-bash">grep -Ri password
+</code></pre>
+                
+            </ul>
+            
+            
+        </div>
+    </div>
+
+
+</body>
+</html>

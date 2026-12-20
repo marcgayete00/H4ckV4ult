@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/navBarStyles.css">
+    <link rel="stylesheet" href="/styles/walkthroughs.css">
+    <link href="/styles/prism/prism.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/images/favicon2.png">
+    <script src="/styles/prism/prism.js"></script>
+    <title>Minimalist Webpage</title>
+
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <script src="/components/navbar.js"></script>
+
+    <div class="notion-container">
+        <div class="notion-header">
+            <h1>TotalAV</h1>
+            <p>TotalAV</p>
+            <p>TotalAV is a modern antivirus program that can protect your system from various threats</p>
+        </div>
+        <div class="notion-body">
+            <h2>Exploitation</h2>
+            <ul>
+                <h3>TotalAV 4.14.31 Privilege Escalation</h3>
+                <ul>
+                    <p>Since this exploitation is really interesting to see i just documented how to perform it. In summary you'll create a .dll payload with the name version.dll which we will use to quaretine and save the file in a restrited area based on our permissions. Placing the file there and restarting the computer will result in a execution of our malicious dll</p>
+                    <p><a class="notion-link" href="https://www.youtube.com/watch?v=88qeaLq98Gc">Here</a> you have a video on how to do so</p>
+                </ul>
+            </ul>
+               
+        </div>
+    </div>
+</body>
+</html>
