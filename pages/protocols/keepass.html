@@ -37,14 +37,18 @@
                 <pre><code class="language-cmd">keepassxc keepass_database.kdbx</code></pre>
                 <p>if not we can use john to crack the password. First convert the file</p>
                 <pre><code class="language-cmd">keepass2john CEH.kdbx > keepassdatabase.txt</code></pre>
+                <p>In case it prompts an error saying it is incompatible you may try to use the python version of keepass2john <a class="notion-link" href="https://github.com/ivanmrsulja/keepass2john">here</a> or even the following website <a class="notion-link" href="https://keepass2john.com/">here</a></p>
                 <p>I don't know why but now keepass2john appends a prefix called "Database:" which needs to be remove if we want to crack it using hashcat</p>
                 <pre><code class="language-cmd">Database:$keepass$*2*60*0*d74e29a727e9338717d27a7d457ba3     #Resultant hash
-$keepass$*2*60*0*d74e29a727e9338717d27a7d457ba3  #The format the hash must have to use it on hashcat
-                </code></pre>
+$keepass$*2*60*0*d74e29a727e9338717d27a7d457ba3  #The format the hash must have to use it on hashcat</code></pre>
                 <p>Then attempt to crack</p>
                 <pre><code class="language-cmd">john --wordlist=/usr/share/wordlists/rockyou.txt keepassdatabase.txt</code></pre>
                 <p>We can also use hashcat</p>
                 <pre><code class="language-cmd">hashcat -m 13400 keepassdatabase.txt /usr/share/wordlists/rockyou.txt</code></pre>
+                <p>Have in mind that there are multiple modes for hashcat depending on the version of KeePass used</p>
+                <pre><code class="language-cmd">hashcat -m 29700 keepassdatabase.txt /usr/share/wordlists/rockyou.txt
+hashcat -m 34300 keepassdatabase.txt /usr/share/wordlists/rockyou.txt
+hashcat -m 34301 keepassdatabase.txt /usr/share/wordlists/rockyou.txt</code></pre>
             </ul>
 
 

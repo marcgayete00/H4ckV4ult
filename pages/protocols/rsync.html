@@ -34,6 +34,8 @@
                     <pre><code class="language-bash">rsync -av --list-only rsync://127.0.0.1/$sharename</code></pre>
                     <p>There is also another way of obtaining the shares through nmap</p>
                     <pre><code class="language-bash">nmap -p 873 --script rsync-list-modules <ip></code></pre>
+                    <p>Also by using the following metasploit module:</p>
+                    <pre><code class="language-bash">use auxiliary/scanner/rsync/modules_list</code></pre>
                 </ul>
 
                 <h3>Transferring files</h3>
