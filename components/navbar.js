@@ -14,7 +14,6 @@ function Navbar() {
                     </div>
                 </div>
                 <a href="/pages/reverse.html">Reverse Engineering</a>
-                <a href="/pages/halloffame.html">Hall of Fame</a>
             </div>
             <div>
                 <a id="title" href="#">H4ckV4ult</a>
